@@ -1,0 +1,10 @@
+HTTP/1.1 201 Created
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 86
+ETag: W/"56-o80+DuCLNsN3bsBFScxkcTe2OmI"
+Date: Tue, 08 Dec 2026 22:10:12 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"originalUrl":"https://example.com/","shortUrl":"http://136.111.237.249:3000/c606c8"}

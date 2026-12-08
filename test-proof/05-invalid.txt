@@ -1,0 +1,10 @@
+HTTP/1.1 400 Bad Request
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 53
+ETag: W/"35-GvQuK+6QDwl1Qch/hsIJ+0HPTIY"
+Date: Tue, 08 Dec 2026 22:10:14 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"error":"Please provide a valid HTTP or HTTPS URL."}
