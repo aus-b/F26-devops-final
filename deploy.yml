@@ -1,0 +1,53 @@
+---
+- name: Deploy URL Shortener
+  hosts: webservers
+  become: true
+
+  vars:
+    repo_url: "https://github.com/aus-b/F26-devops-final.git"
+    app_dir: "/opt/url-shortener"
+    image_name: "url-shortener"
+    container_name: "url-shortener"
+
+  tasks:
+    - name: Install Docker, Git, and Python Docker library
+      ansible.builtin.apt:
+        name:
+          - git
+          - docker.io
+          - python3-docker
+        state: present
+        update_cache: true
+
+    - name: Ensure Docker service is running and enabled
+      ansible.builtin.service:
+        name: docker
+        state: started
+        enabled: true
+
+    - name: Clone or update application repository
+      ansible.builtin.git:
+        repo: "{{ repo_url }}"
+        dest: "{{ app_dir }}"
+        version: main
+        force: true
+
+    - name: Build Docker image
+      community.docker.docker_image:
+        name: "{{ image_name }}"
+        source: build
+        build:
+          path: "{{ app_dir }}"
+        force_source: true
+
+    - name: Run URL shortener container
+      community.docker.docker_container:
+        name: "{{ container_name }}"
+        image: "{{ image_name }}"
+        state: started
+        recreate: true
+        restart_policy: always
+        published_ports:
+          - "3000:3000"
+        env:
+          BASE_URL: "http://{{ ansible_host }}:3000"
