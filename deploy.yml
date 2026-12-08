@@ -29,7 +29,7 @@
       ansible.builtin.git:
         repo: "{{ repo_url }}"
         dest: "{{ app_dir }}"
-        version: main
+        version: HEAD
         force: true
 
     - name: Build Docker image
